@@ -1,0 +1,14 @@
+<% flash.each do |type, message| %>
+  <% semantic_type = case type.to_sym
+                     when :notice then 'info'
+                     when :alert then 'warning'
+                     when :error then 'error'
+                     when :success then 'success'
+                     else type.to_s
+                     end %>
+
+  <div class="ui <%= semantic_type %> message">
+    <i class="close icon"></i>
+    <div class="header"><%= message %></div>
+  </div>
+<% end %>

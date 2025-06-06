@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= content_for(:title) || "Messenger" %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <!-- jQuery (must come before Semantic UI JS) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Semantic UI CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/semantic-ui@2.5.0/dist/semantic.min.js">
+  </script>
+
+  <!-- Your Custom CSS (in app/assets/stylesheets/custom.css or custom.scss) -->
+  <%= stylesheet_link_tag "custom", media: "all", "data-turbo-track": "reload" %>
+
+  <%= yield :head %>
+
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
+
+  <!-- Rails default stylesheets (optional if all in custom.css) -->
+  <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+</head>
+
+
+<body>
+<div class="ui small inverted menu">
+  <div class="ui container">
+    <%= render 'layouts/navigation' %>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- JS to activate dropdown -->
+<script>
+    // Function to handle Enter key for message submission
+    function submit_message() {
+        const messageInput = $('#message_body');
+        if (messageInput.length > 0) {
+            messageInput.on('keydown', function(e) {
+                if (e.keyCode === 13 && !e.shiftKey) {
+                    $('button[type=submit]').click();
+                    e.preventDefault(); // Prevent newline
+                    e.target.value = ""; // Clear input
+                }
+            });
+        }
+    }
+
+    function scroll_bottom() {
+        const messagesDiv = $('#messages');
+        if (messagesDiv.length > 0) {
+            messagesDiv.scrollTop(messagesDiv[0].scrollHeight);
+        }
+    }
+
+    $(document).ready(function () {
+        $('.ui.dropdown').dropdown();
+        $('.message .close').on('click', function () {
+            $(this).closest('.message').transition('fade');
+        });
+
+        submit_message();
+        scroll_bottom(); // Scroll when the page loads
+    });
+</script>
+
+
+<div class="ui container">
+  <%= render 'layouts/messages' %>
+  <%= yield %>
+</div>
+
+
+
+
+</body>
+
+</html>

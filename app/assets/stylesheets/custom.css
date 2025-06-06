@@ -1,0 +1,28 @@
+
+.chatbox {
+    height: 450px;
+}
+
+#messages {
+    height: 15em;
+    overflow: auto;
+}
+
+.event.right.aligned {
+    text-align: right;
+    background-color: #dcf8c6; /* light green */
+    padding: 5px;
+    border-radius: 8px;
+    margin-left: auto;
+    max-width: 60%;
+}
+
+.event {
+    text-align: left;
+    background-color: #f1f0f0; /* light gray */
+    padding: 5px;
+    border-radius: 8px;
+    margin-right: auto;
+    max-width: 60%;
+    margin-bottom: 5px;
+}
